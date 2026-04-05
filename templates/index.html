@@ -344,6 +344,16 @@
                 label.textContent = 'Drag & drop your file here or click to browse';
             }
         }
+
+        function setConfidenceWidths() {
+            document.querySelectorAll('.confidence-level[data-confidence]').forEach((meter) => {
+                const value = Number(meter.dataset.confidence);
+                const safeValue = Number.isFinite(value) ? Math.max(0, Math.min(value, 100)) : 0;
+                meter.style.width = `${safeValue}%`;
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', setConfidenceWidths);
     </script>
 </head>
 <body>
@@ -392,7 +402,7 @@
                 <div class="confidence-container">
                     <p><strong>Confidence:</strong> {{ confidence }}%</p>
                     <div class="confidence-meter">
-                        <div class="confidence-level" style="width: {{ confidence }}%"></div>
+                        <div class="confidence-level" data-confidence="{{ confidence }}"></div>
                     </div>
                 </div>
                 {% endif %}
